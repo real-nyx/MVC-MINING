@@ -1,0 +1,144 @@
+.profile-div{
+  background: #333439;
+  margin: 15px;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  
+  
+}
+
+.avatar {
+  border-radius: 50%;
+  margin-right: 10px;
+  height: 40px;
+  width: 40px;
+
+}
+
+.level {
+  display: inline-block;
+  background: #ff5555;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+
+.wallets {
+  border: 1px solid #444;
+  border-radius: 8px;
+  margin-top: 10px;
+  background: #1c1d22;
+}
+span{
+  color: #ff8800;
+}
+
+.wallet {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #444;
+}
+
+
+.amount {
+  color: #ff8800;
+  font-weight: bold;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.action {
+  background: #333439;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 12px;
+  border-radius: 60%;
+  width: 30px;
+  height: 30px;
+}
+
+.tag{
+  color: white;
+}
+
+
+
+
+
+
+button{
+  color: #ff8800;
+  width: inherit;
+  height: inherit;
+  border-radius: inherit;
+  font-size: inherit;
+  border: none;
+  background: linear-gradient(to bottom, #13131b, #3b3c41);
+  
+}
+.profile-header{
+    display: flex;
+    align-items: center;
+}
+
+.card{
+    background: #333439;
+    height: auto;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 5px;
+    
+}
+.roll1 div{
+    background:#1E2128;
+    height: auto;
+    width: auto;
+    border-radius:2px;
+    padding: 10px;
+    
+}
+.roll1{
+display: flex;
+justify-content: space-between;
+}
+.roll2{
+display: flex;
+justify-content: space-between;
+}
+.roll2 div span{
+    color: white;
+}
+.section2{
+    background: #333439;
+    height: auto;
+    padding: 10px;
+    margin: 15px;
+    border-radius: 5px;
+}
+.wrap{
+    display: flex;
+    justify-content: space-between;
+}
+.wrap div{
+    height: auto;
+    padding: 10px;
+    /* background: white; */
+}

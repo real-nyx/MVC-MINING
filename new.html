@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mining Center Dashboard</title>
+
+  <!-- External Styles -->
+  <link rel="stylesheet" href="homepage.css" />
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+  <div class="chat-app">
+    
+    <!-- Header -->
+    <header class="chat-header">
+      <div class="icon">
+        <img src="homeIcon.jpg" alt="Home Icon">
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="chat-messages">
+      <section class="body1" id="body1">
+        
+        <!-- System Time -->
+        <div class="systemTimeDiv">
+          <span id="systemTime">System time: 08/16/2025 19:32:17</span>
+        </div>
+
+        <!-- Mining Container -->
+        <div class="container">
+          <div class="mining-center">
+            
+            <!-- Title -->
+            <h1 class="mining-title">
+              <span class="status-indicator" id="statusIndicator"></span>
+              Mining Center
+            </h1>
+            
+            <!-- Wallet Input -->
+            <label class="wallet-label" for="walletAmount">Wallet Amount ($)</label>
+            <input 
+              type="number" 
+              id="walletAmount" 
+              class="wallet-input" 
+              placeholder="Enter wallet amount" 
+              value="500"
+            >
+            
+            <!-- Mining Animation -->
+            <div class="mining-animation">
+              <div class="ring ring1" id="ring1"></div>
+              <div class="ring ring2" id="ring2"></div>
+              <div class="ring ring3" id="ring3"></div>
+              <div class="core" id="core"></div>
+            </div>
+            
+            <!-- Mining Stats -->
+            <div class="mining-stats">
+              <div class="stat-item">
+                <div class="stat-label">Mining Time</div>
+                <div class="stat-value" id="miningTime">00:00:00</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Hash Rate</div>
+                <div class="stat-value" id="hashRate">0 H/s</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Blocks Found</div>
+                <div class="stat-value" id="blocksFound">0</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Total Reward</div>
+                <div class="stat-value" id="totalReward">$0.00</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">USD per Hour</div>
+                <div class="stat-value" id="usdPerHour">$0.00/h</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Est. Daily</div>
+                <div class="stat-value" id="dailyEstimate">$0.00</div>
+              </div>
+            </div>
+            
+            <!-- Logs -->
+            <div class="mining-log" id="miningLog">
+              <div class="placeholder">Mining logs will appear here...</div>
+            </div>
+            
+          </div>
+          
+          <!-- Start/Stop Button -->
+          <button class="mining-button" id="miningButton">Start Mining</button>
+        </div>
+      </section>
+    </main>
+    
+    <!-- Footer Navigation -->
+    <footer class="chat-footer">
+      <div class="nav-item mine" id="mine">
+        <!-- Home SVG -->
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"> 
+          <path d="M12.2651..." stroke="#fff"/>
+        </svg>
+      </div>
+
+      <div class="nav-item leaderBoard" id="leaderBoard">
+        <!-- Leaderboard SVG -->
+        <svg width="27" height="27" viewBox="0 0 24 24" fill="none"> 
+          <path d="M15 21..." stroke="#fff"/>
+        </svg>
+      </div>
+
+      <div class="nav-item upgrade" id="upgrade">
+        <!-- Upgrade SVG -->
+        <svg fill="#fff" width="23" height="23" viewBox="0 0 32 32">
+          <path d="M6.553 27.602..." />
+        </svg>
+      </div>
+
+      <div class="nav-item profile" id="profile">
+        <!-- Profile SVG -->
+        <svg fill="#fff" width="27" height="27" viewBox="0 0 64 64"> 
+          <path d="M50,46.5..." />
+        </svg>
+      </div>
+    </footer>
+
+  </div>
+<style></style>
+  <!-- External Script -->
+  <script src="homepage.js"></script>
+</body>
+</html>

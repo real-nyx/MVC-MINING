@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mining Center Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+        .mining-center {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .mining-title { font-size: 28px; font-weight: bold; margin-bottom: 30px; color: #00d4ff; text-shadow: 0 0 10px rgba(0, 212, 255, 0.5); }
+
+        /* 🚀 New Futuristic Loading Animation */
+        .mining-animation {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 20px auto;
+        }
+        .ring {
+            position: absolute;
+            border: 3px solid transparent;
+            border-radius: 50%;
+            animation: spin 3s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .ring.ring1 {
+            width: 120px; height: 120px;
+            border-top: 3px solid #00d4ff;
+            animation-duration: 3s;
+        }
+        .ring.ring2 {
+            width: 90px; height: 90px;
+            border-left: 3px solid #ffd700;
+            top: 15px; left: 15px;
+            animation-duration: 2s;
+            animation-direction: reverse;
+        }
+        .ring.ring3 {
+            width: 60px; height: 60px;
+            border-right: 3px solid #ff6b6b;
+            top: 30px; left: 30px;
+            animation-duration: 1.5s;
+        }
+        .ring.active { opacity: 1; }
+
+        .core {
+            width: 30px; height: 30px;
+            background: radial-gradient(circle, #ff6b6b, #ee5a52);
+            border-radius: 50%;
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 1s ease-in-out infinite alternate;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .core.active { opacity: 1; }
+
+        @keyframes spin { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            100% { transform: translate(-50%, -50%) scale(1.3); }
+        }
+
+        /* Wallet amount input */
+        .wallet-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            padding: 10px;
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+            width: 200px;
+        }
+        .wallet-input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+        .wallet-label {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        /* Rest of your original design untouched */
+        .mining-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 30px; }
+        .stat-item { background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .stat-label { font-size: 12px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        .stat-value { font-size: 18px; font-weight: bold; color: #00d4ff; }
+        .mining-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52); border: none; padding: 15px 40px;
+            border-radius: 50px; color: white; font-size: 18px; font-weight: bold; cursor: pointer;
+            transition: all 0.3s ease; box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .mining-button:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(255, 107, 107, 0.4); }
+        .mining-button:active { transform: translateY(0); }
+        .mining-button.active { background: linear-gradient(45deg, #28a745, #20c997); box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3); }
+        .status-indicator {
+            display: inline-block; width: 12px; height: 12px; background: #6c757d;
+            border-radius: 50%; margin-right: 8px; transition: background 0.3s ease;
+        }
+        .status-indicator.active { background: #28a745; box-shadow: 0 0 10px rgba(40, 167, 69, 0.5); }
+        .mining-log {
+            background: rgba(0, 0, 0, 0.5); padding: 15px; border-radius: 10px;
+            margin-top: 20px; min-height: 100px; max-height: 150px; overflow-y: auto;
+            text-align: left; font-family: 'Courier New', monospace; font-size: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        .log-entry { margin-bottom: 5px; color: #00d4ff; opacity: 0; animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn { to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="mining-center">
+            <h1 class="mining-title">
+                <span class="status-indicator" id="statusIndicator"></span>
+                Mining Center
+            </h1>
+            
+            <!-- Wallet Amount Input -->
+            <div class="wallet-label">Wallet Amount ($)</div>
+            <input type="number" id="walletAmount" class="wallet-input" placeholder="Enter wallet amount" value="500">
+            
+            <!-- 🚀 New Animation -->
+            <div class="mining-animation">
+                <div class="ring ring1" id="ring1"></div>
+                <div class="ring ring2" id="ring2"></div>
+                <div class="ring ring3" id="ring3"></div>
+                <div class="core" id="core"></div>
+            </div>
+            
+            <div class="mining-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Mining Time</div>
+                    <div class="stat-value" id="miningTime">00:00:00</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Hash Rate</div>
+                    <div class="stat-value" id="hashRate">0 H/s</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Blocks Found</div>
+                    <div class="stat-value" id="blocksFound">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Total Reward</div>
+                    <div class="stat-value" id="totalReward">$0.00</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">USD per Hour</div>
+                    <div class="stat-value" id="usdPerHour">$0.00/h</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Est. Daily</div>
+                    <div class="stat-value" id="dailyEstimate">$0.00</div>
+                </div>
+            </div>
+            
+            <div class="mining-log" id="miningLog">
+                <div style="color: #666;">Mining logs will appear here...</div>
+            </div>
+        </div>
+        
+        <button class="mining-button" id="miningButton">Start Mining</button>
+    </div>
+
+    <script>
+        // Variable storing the wallet amount
+        let walletAmount = 500;
+        
+        let miningState = {
+            isMining: false,
+            startTime: null,
+            totalMiningTime: 0,
+            lastPauseTime: null,
+            hashRate: 0,
+            blocksFound: 0,
+            totalReward: 0,
+            logs: [],
+            dailyTarget: 0
+        };
+
+        let statsInterval, logInterval;
+        let hashFluctuation = 0;
+
+        const button = document.getElementById('miningButton');
+        const ring1 = document.getElementById('ring1');
+        const ring2 = document.getElementById('ring2');
+        const ring3 = document.getElementById('ring3');
+        const core = document.getElementById('core');
+        const statusIndicator = document.getElementById('statusIndicator');
+        const miningTimeDisplay = document.getElementById('miningTime');
+        const hashRateDisplay = document.getElementById('hashRate');
+        const blocksFoundDisplay = document.getElementById('blocksFound');
+        const totalRewardDisplay = document.getElementById('totalReward');
+        const usdPerHourDisplay = document.getElementById('usdPerHour');
+        const dailyEstimateDisplay = document.getElementById('dailyEstimate');
+        const miningLog = document.getElementById('miningLog');
+        const walletAmountInput = document.getElementById('walletAmount');
+
+        // Function to determine daily earnings based on wallet amount
+        function calculateDailyTarget(amount) {
+            if (amount >= 500 && amount <= 800) {
+                return 20;
+            } else if (amount >= 900 && amount <= 1400) {
+                return Math.random() * (36 - 20) + 20; // Random between $20-$36
+            } else if (amount >= 1500 && amount <= 4400) {
+                return 60;
+            } else if (amount >= 4500 && amount <= 10000) {
+                return Math.random() * (400 - 180) + 180; // Random between $180-$400
+            } else if (amount >= 10000 && amount <= 20000) {
+                return 800;
+            } else if (amount >= 25000) {
+                return 1000;
+            } else {
+                return 0; // This will trigger the alert
+            }
+        }
+
+        function formatTime(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function addLogEntry(message) {
+            if (miningLog.firstElementChild?.style?.color === "rgb(102, 102, 102)") {
+                miningLog.innerHTML = "";
+            }
+            const timestamp = new Date().toLocaleTimeString();
+            const logData = { timestamp, message };
+            miningState.logs.push(logData);
+            if (miningState.logs.length > 20) {
+                miningState.logs = miningState.logs.slice(-20);
+            }
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.textContent = `[${timestamp}] ${message}`;
+            miningLog.appendChild(logEntry);
+            miningLog.scrollTop = miningLog.scrollHeight;
+        }
+
+        function restoreUI() {
+            blocksFoundDisplay.textContent = miningState.blocksFound.toString();
+            totalRewardDisplay.textContent = '$' + miningState.totalReward.toFixed(2);
+            dailyEstimateDisplay.textContent = '$' + miningState.dailyTarget.toFixed(2);
+            miningLog.innerHTML = '';
+            miningState.logs.forEach(log => {
+                const logEntry = document.createElement('div');
+                logEntry.className = 'log-entry';
+                logEntry.textContent = `[${log.timestamp}] ${log.message}`;
+                miningLog.appendChild(logEntry);
+            });
+            if (miningState.isMining) {
+                startMining(true);
+            } else {
+                miningTimeDisplay.textContent = formatTime(miningState.totalMiningTime);
+            }
+        }
+
+        function updateStats() {
+            if (miningState.isMining) {
+                const currentTime = Math.floor((Date.now() - miningState.startTime) / 1000);
+                const totalTime = miningState.totalMiningTime + currentTime;
+                miningTimeDisplay.textContent = formatTime(totalTime);
+
+                hashFluctuation += 0.1;
+                miningState.hashRate = 150000 + Math.sin(hashFluctuation) * 20000;
+                hashRateDisplay.textContent = `${Math.floor(miningState.hashRate).toLocaleString()} H/s`;
+
+                // Calculate earnings based on daily target
+                if (totalTime > 0) {
+                    const progressTowardDaily = Math.min(totalTime / (24 * 3600), 1); // Cap at 1 day
+                    miningState.totalReward = miningState.dailyTarget * progressTowardDaily;
+                    
+                    const usdPerSecond = miningState.totalReward / totalTime;
+                    const usdPerHour = usdPerSecond * 3600;
+                    
+                    totalRewardDisplay.textContent = '$' + miningState.totalReward.toFixed(2);
+                    usdPerHourDisplay.textContent = '$' + usdPerHour.toFixed(2) + '/h';
+                    dailyEstimateDisplay.textContent = '$' + miningState.dailyTarget.toFixed(2);
+                }
+
+                if (Math.random() < 0.02) {
+                    miningState.blocksFound++;
+                    const reward = (miningState.dailyTarget / 100) * (0.5 + Math.random() * 1.5); // Variable block rewards
+                    blocksFoundDisplay.textContent = miningState.blocksFound.toString();
+                    addLogEntry(`Block #${miningState.blocksFound} found! Reward: $${reward.toFixed(2)}`);
+                }
+            }
+        }
+
+        function addRandomLogEntries() {
+            if (miningState.isMining) {
+                const messages = [
+                    'Processing transaction pool...',
+                    'Validating merkle tree...',
+                    'Computing nonce values...',
+                    'Checking difficulty target...',
+                    'Broadcasting to network...',
+                    'Synchronizing with peers...',
+                    'Updating blockchain state...',
+                    'Optimizing hash function...'
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                addLogEntry(randomMessage);
+            }
+        }
+
+        function startMining(isRestore = false) {
+            // Get current wallet amount
+            walletAmount = parseFloat(walletAmountInput.value) || 0;
+            
+            // Check wallet amount and set daily target
+            if (walletAmount >= 500 && walletAmount <= 800) {
+                miningState.dailyTarget = 20;
+            } else if (walletAmount >= 900 && walletAmount <= 1400) {
+                miningState.dailyTarget = Math.random() * (36 - 20) + 20;
+            } else if (walletAmount >= 1500 && walletAmount <= 4400) {
+                miningState.dailyTarget = 60;
+            } else if (walletAmount >= 4500 && walletAmount <= 10000) {
+                miningState.dailyTarget = Math.random() * (400 - 180) + 180;
+            } else if (walletAmount >= 10000 && walletAmount <= 20000) {
+                miningState.dailyTarget = 800;
+            } else if (walletAmount >= 25000) {
+                miningState.dailyTarget = 1000;
+            } else {
+                alert("Wallet is empty");
+                return; // Stop execution if wallet is empty
+            }
+
+            miningState.isMining = true;
+            miningState.startTime = Date.now();
+            if (isRestore) {
+                miningState.startTime = Date.now() - (miningState.totalMiningTime * 1000);
+            }
+            button.textContent = 'Stop Mining';
+            button.classList.add('active');
+            ring1.classList.add('active');
+            ring2.classList.add('active');
+            ring3.classList.add('active');
+            core.classList.add('active');
+            statusIndicator.classList.add('active');
+
+            if (!isRestore) {
+                addLogEntry('Mining operation started');
+                addLogEntry(`Wallet tier: $${walletAmount} - Daily target: $${miningState.dailyTarget.toFixed(2)}`);
+                addLogEntry('Connecting to mining pool...');
+                addLogEntry('Initializing mining hardware...');
+            } else {
+                addLogEntry('Mining operation resumed');
+            }
+
+            statsInterval = setInterval(updateStats, 1000);
+            logInterval = setInterval(addRandomLogEntries, 3000 + Math.random() * 2000);
+        }
+
+        function stopMining() {
+            if (miningState.isMining) {
+                const currentSessionTime = Math.floor((Date.now() - miningState.startTime) / 1000);
+                miningState.totalMiningTime += currentSessionTime;
+                miningState.lastPauseTime = Date.now();
+            }
+            miningState.isMining = false;
+            button.textContent = 'Start Mining';
+            button.classList.remove('active');
+            ring1.classList.remove('active');
+            ring2.classList.remove('active');
+            ring3.classList.remove('active');
+            core.classList.remove('active');
+            statusIndicator.classList.remove('active');
+            addLogEntry('Mining operation stopped');
+            addLogEntry(`Total runtime: ${formatTime(miningState.totalMiningTime)}`);
+            clearInterval(statsInterval);
+            clearInterval(logInterval);
+        }
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && miningState.isMining) {
+                addLogEntry('Tab inactive - mining paused');
+                const currentSessionTime = Math.floor((Date.now() - miningState.startTime) / 1000);
+                miningState.totalMiningTime += currentSessionTime;
+                clearInterval(statsInterval);
+                clearInterval(logInterval);
+            } else if (!document.hidden && miningState.isMining) {
+                addLogEntry('Tab active - mining resumed');
+                miningState.startTime = Date.now();
+                statsInterval = setInterval(updateStats, 1000);
+                logInterval = setInterval(addRandomLogEntries, 3000 + Math.random() * 2000);
+            }
+        });
+
+        button.addEventListener('click', () => {
+            if (!miningState.isMining) {
+                startMining();
+            } else {
+                stopMining();
+            }
+        });
+
+        // Update wallet amount variable when input changes
+        walletAmountInput.addEventListener('input', function() {
+            walletAmount = parseFloat(this.value) || 0;
+        });
+
+        // Initialize
+        updateStats();
+    </script>
+</body>
+</html>
